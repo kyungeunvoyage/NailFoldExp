@@ -1,0 +1,1260 @@
+{
+  "files": {
+    "CurData": {
+      "pattern": "Data/(ATD)CurData/P*_AbsoluteThresholdDetection.csv",
+      "n_files": 60,
+      "subjects": {
+        "P1-P46_full": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9",
+          "P10",
+          "P11",
+          "P12",
+          "P13",
+          "P14",
+          "P15",
+          "P16",
+          "P17",
+          "P18",
+          "P19",
+          "P20",
+          "P29",
+          "P31",
+          "P34",
+          "P36",
+          "P37",
+          "P38",
+          "P40",
+          "P41",
+          "P42",
+          "P46"
+        ],
+        "P61-P75": [
+          "P61",
+          "P62",
+          "P63",
+          "P64",
+          "P65",
+          "P66",
+          "P67",
+          "P68",
+          "P69",
+          "P70",
+          "P71",
+          "P72",
+          "P73",
+          "P74",
+          "P75"
+        ],
+        "P91-P105": [
+          "P91",
+          "P92",
+          "P93",
+          "P94",
+          "P95",
+          "P96",
+          "P97",
+          "P98",
+          "P99",
+          "P100",
+          "P101",
+          "P102",
+          "P103",
+          "P104",
+          "P105"
+        ]
+      },
+      "n": {
+        "P1-P46": 30,
+        "P61-P75": 15,
+        "P91-P105": 15
+      },
+      "score": "max(0, 1 - |Target-Response|/Target) * 100"
+    },
+    "PadData": {
+      "pattern": "Data/(ATD)PadData/P*_AbsoluteThresholdDetection*.csv",
+      "n_files": 15,
+      "subjects": "P91-P105 (n=15), all pad forces including 0.16/0.6 (fingerpad, not periungual)"
+    },
+    "Kao": {
+      "source": "Kao et al. 2022 Fig. A No-paint, digitized n=5 person values (already 2-trial medians)",
+      "forces_g": [
+        0.02,
+        0.04,
+        0.07,
+        0.4,
+        1.0,
+        1.4
+      ]
+    }
+  },
+  "figures": {
+    "Fig2": {
+      "title": "On-touch vs In-air (periungual)",
+      "point": "one trial relative accuracy",
+      "box": "median of all trial scores",
+      "tests": [
+        {
+          "force_g": 0.07,
+          "test": "Linear mixed-effects model: Score ~ Condition, random intercept for subject. Trial-level. Reference = In-air, contrast = On-touch (Mid).",
+          "shown_on_figure": false,
+          "figure_rule": "asterisks drawn only if p < 0.001; 0.07 g excluded",
+          "p": 0.04771542172897754,
+          "p_fmt": "0.048",
+          "coef": 2.147,
+          "stars": "*",
+          "stars_on_figure": "not shown (p \u2265 0.001)"
+        },
+        {
+          "force_g": 0.16,
+          "test": "Linear mixed-effects model: Score ~ Condition, random intercept for subject. Trial-level. Reference = In-air, contrast = On-touch (Mid).",
+          "shown_on_figure": true,
+          "figure_rule": "asterisks drawn only if p < 0.001; 0.07 g excluded",
+          "p": 6.310247652655611e-19,
+          "p_fmt": "< 0.0001",
+          "coef": 16.954,
+          "stars": "***",
+          "stars_on_figure": "***"
+        },
+        {
+          "force_g": 0.4,
+          "test": "Linear mixed-effects model: Score ~ Condition, random intercept for subject. Trial-level. Reference = In-air, contrast = On-touch (Mid).",
+          "shown_on_figure": true,
+          "figure_rule": "asterisks drawn only if p < 0.001; 0.07 g excluded",
+          "p": 1.9771350557167855e-13,
+          "p_fmt": "< 0.0001",
+          "coef": 13.35,
+          "stars": "***",
+          "stars_on_figure": "***"
+        },
+        {
+          "force_g": 0.6,
+          "test": "Linear mixed-effects model: Score ~ Condition, random intercept for subject. Trial-level. Reference = In-air, contrast = On-touch (Mid).",
+          "shown_on_figure": true,
+          "figure_rule": "asterisks drawn only if p < 0.001; 0.07 g excluded",
+          "p": 7.85956983876567e-33,
+          "p_fmt": "< 0.0001",
+          "coef": 21.957,
+          "stars": "***",
+          "stars_on_figure": "***"
+        },
+        {
+          "force_g": 1.0,
+          "test": "Linear mixed-effects model: Score ~ Condition, random intercept for subject. Trial-level. Reference = In-air, contrast = On-touch (Mid).",
+          "shown_on_figure": false,
+          "figure_rule": "asterisks drawn only if p < 0.001; 0.07 g excluded",
+          "p": 0.08856668521888511,
+          "p_fmt": "0.089",
+          "coef": -2.136,
+          "stars": "n.s.",
+          "stars_on_figure": "not shown (p \u2265 0.001)"
+        },
+        {
+          "force_g": 1.4,
+          "test": "Linear mixed-effects model: Score ~ Condition, random intercept for subject. Trial-level. Reference = In-air, contrast = On-touch (Mid).",
+          "shown_on_figure": false,
+          "figure_rule": "asterisks drawn only if p < 0.001; 0.07 g excluded",
+          "p": 0.6521000245039374,
+          "p_fmt": "0.652",
+          "coef": -0.291,
+          "stars": "n.s.",
+          "stars_on_figure": "not shown (p \u2265 0.001)"
+        }
+      ],
+      "boxes": [
+        {
+          "force_g": 0.07,
+          "condition": "In-air",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "mean": 5.41
+        },
+        {
+          "force_g": 0.07,
+          "condition": "On-touch (Mid)",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "mean": 7.56
+        },
+        {
+          "force_g": 0.16,
+          "condition": "In-air",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 12.5,
+          "q1": 0.0,
+          "q3": 29.76,
+          "mean": 18.74
+        },
+        {
+          "force_g": 0.16,
+          "condition": "On-touch (Mid)",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 37.5,
+          "q1": 0.0,
+          "q3": 60.0,
+          "mean": 35.69
+        },
+        {
+          "force_g": 0.4,
+          "condition": "In-air",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "n": 360,
+          "median": 42.86,
+          "q1": 33.33,
+          "q3": 60.0,
+          "mean": 46.58
+        },
+        {
+          "force_g": 0.4,
+          "condition": "On-touch (Mid)",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "n": 360,
+          "median": 60.0,
+          "q1": 42.86,
+          "q3": 80.0,
+          "mean": 59.93
+        },
+        {
+          "force_g": 0.6,
+          "condition": "In-air",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 50.0,
+          "q1": 28.57,
+          "q3": 83.33,
+          "mean": 55.67
+        },
+        {
+          "force_g": 0.6,
+          "condition": "On-touch (Mid)",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 83.33,
+          "q1": 60.0,
+          "q3": 100.0,
+          "mean": 77.63
+        },
+        {
+          "force_g": 1.0,
+          "condition": "In-air",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 100.0,
+          "q1": 80.0,
+          "q3": 100.0,
+          "mean": 87.34
+        },
+        {
+          "force_g": 1.0,
+          "condition": "On-touch (Mid)",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 87.5,
+          "q1": 75.0,
+          "q3": 100.0,
+          "mean": 85.2
+        },
+        {
+          "force_g": 1.4,
+          "condition": "In-air",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 96.73
+        },
+        {
+          "force_g": 1.4,
+          "condition": "On-touch (Mid)",
+          "n_subjects": 30,
+          "n_points": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 360,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 96.44
+        }
+      ]
+    },
+    "Fig3_0p4g": {
+      "title": "Kao fingerpad (to 0.4 g) vs periungual On-touch",
+      "kao_points": "one digitized person value (n=5); already 2-trial median from Kao",
+      "peri_scatter": "one person median of On-touch trials at that force",
+      "peri_box": "median of all On-touch trial scores (6 areas \u00d7 2 trials)",
+      "tests": "None. This figure has no significance brackets.",
+      "kao_boxes": [
+        {
+          "force_g": 0.02,
+          "n_points": 5,
+          "n": 5,
+          "median": 20.0,
+          "q1": 8.0,
+          "q3": 58.0,
+          "mean": 28.8
+        },
+        {
+          "force_g": 0.04,
+          "n_points": 5,
+          "n": 5,
+          "median": 85.0,
+          "q1": 75.0,
+          "q3": 95.0,
+          "mean": 80.0
+        },
+        {
+          "force_g": 0.07,
+          "n_points": 5,
+          "n": 5,
+          "median": 80.0,
+          "q1": 78.0,
+          "q3": 83.0,
+          "mean": 74.2
+        },
+        {
+          "force_g": 0.4,
+          "n_points": 5,
+          "n": 5,
+          "median": 93.0,
+          "q1": 91.0,
+          "q3": 100.0,
+          "mean": 94.8
+        }
+      ],
+      "peri": [
+        {
+          "force_g": 0.07,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "mean": 7.56
+          },
+          "scatter_median_of_person_medians": 0.0
+        },
+        {
+          "force_g": 0.16,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 37.5,
+            "q1": 0.0,
+            "q3": 60.0,
+            "mean": 35.69
+          },
+          "scatter_median_of_person_medians": 38.42
+        },
+        {
+          "force_g": 0.4,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 60.0,
+            "q1": 42.86,
+            "q3": 80.0,
+            "mean": 59.93
+          },
+          "scatter_median_of_person_medians": 63.33
+        },
+        {
+          "force_g": 0.6,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 83.33,
+            "q1": 60.0,
+            "q3": 100.0,
+            "mean": 77.63
+          },
+          "scatter_median_of_person_medians": 84.29
+        },
+        {
+          "force_g": 1.0,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 87.5,
+            "q1": 75.0,
+            "q3": 100.0,
+            "mean": 85.2
+          },
+          "scatter_median_of_person_medians": 86.61
+        },
+        {
+          "force_g": 1.4,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 100.0,
+            "q1": 100.0,
+            "q3": 100.0,
+            "mean": 96.44
+          },
+          "scatter_median_of_person_medians": 100.0
+        }
+      ]
+    },
+    "Fig3_full_kao": {
+      "title": "Kao fingerpad (all forces) vs periungual On-touch",
+      "kao_points": "one digitized person value (n=5)",
+      "peri_scatter": "one person median of On-touch trials",
+      "peri_box": "median of all On-touch trial scores",
+      "tests": "None. This figure has no significance brackets.",
+      "kao_boxes": [
+        {
+          "force_g": 0.02,
+          "n_points": 5,
+          "n": 5,
+          "median": 20.0,
+          "q1": 8.0,
+          "q3": 58.0,
+          "mean": 28.8
+        },
+        {
+          "force_g": 0.04,
+          "n_points": 5,
+          "n": 5,
+          "median": 85.0,
+          "q1": 75.0,
+          "q3": 95.0,
+          "mean": 80.0
+        },
+        {
+          "force_g": 0.07,
+          "n_points": 5,
+          "n": 5,
+          "median": 80.0,
+          "q1": 78.0,
+          "q3": 83.0,
+          "mean": 74.2
+        },
+        {
+          "force_g": 0.4,
+          "n_points": 5,
+          "n": 5,
+          "median": 93.0,
+          "q1": 91.0,
+          "q3": 100.0,
+          "mean": 94.8
+        },
+        {
+          "force_g": 1.0,
+          "n_points": 5,
+          "n": 5,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 100.0
+        },
+        {
+          "force_g": 1.4,
+          "n_points": 5,
+          "n": 5,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 96.4
+        }
+      ],
+      "peri": [
+        {
+          "force_g": 0.07,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "mean": 7.56
+          },
+          "scatter_median_of_person_medians": 0.0
+        },
+        {
+          "force_g": 0.16,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 37.5,
+            "q1": 0.0,
+            "q3": 60.0,
+            "mean": 35.69
+          },
+          "scatter_median_of_person_medians": 38.42
+        },
+        {
+          "force_g": 0.4,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 60.0,
+            "q1": 42.86,
+            "q3": 80.0,
+            "mean": 59.93
+          },
+          "scatter_median_of_person_medians": 63.33
+        },
+        {
+          "force_g": 0.6,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 83.33,
+            "q1": 60.0,
+            "q3": 100.0,
+            "mean": 77.63
+          },
+          "scatter_median_of_person_medians": 84.29
+        },
+        {
+          "force_g": 1.0,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 87.5,
+            "q1": 75.0,
+            "q3": 100.0,
+            "mean": 85.2
+          },
+          "scatter_median_of_person_medians": 86.61
+        },
+        {
+          "force_g": 1.4,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 100.0,
+            "q1": 100.0,
+            "q3": 100.0,
+            "mean": 96.44
+          },
+          "scatter_median_of_person_medians": 100.0
+        }
+      ]
+    },
+    "Fig3ver2": {
+      "title": "Kao+Pad fingerpad vs periungual On-touch; P61\u2013P75 and P91\u2013P105 periungual at 0.4 g only",
+      "fingerpad_point": "Kao: 1 digitized person value. Pad: 1 person median of 3 pad trials. Combined in one box.",
+      "peri_scatter": "1 person median of On-touch periungual trials",
+      "peri_box": "median of all On-touch periungual trial scores",
+      "pad_note": "PadData P91\u2013P105 squares remain at ALL pad forces (0.02\u20131.4 g), including 0.16/0.6. Only periungual CurData 0.16/0.6 from P61\u2013P105 are excluded.",
+      "tests": "None. This figure has no significance brackets.",
+      "fingerpad_boxes": [
+        {
+          "force_g": 0.02,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 64.71,
+          "q1": 37.14,
+          "q3": 80.83,
+          "mean": 57.21
+        },
+        {
+          "force_g": 0.04,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 80.0,
+          "q1": 43.75,
+          "q3": 100.0,
+          "mean": 69.17
+        },
+        {
+          "force_g": 0.07,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 85.25,
+          "q1": 71.88,
+          "q3": 100.0,
+          "mean": 82.03
+        },
+        {
+          "force_g": 0.16,
+          "n_kao_circles": 0,
+          "n_pad_squares": 15,
+          "n_box_points": 15,
+          "n": 15,
+          "median": 100.0,
+          "q1": 66.67,
+          "q3": 100.0,
+          "mean": 86.39
+        },
+        {
+          "force_g": 0.4,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 100.0,
+          "q1": 92.5,
+          "q3": 100.0,
+          "mean": 96.74
+        },
+        {
+          "force_g": 0.6,
+          "n_kao_circles": 0,
+          "n_pad_squares": 15,
+          "n_box_points": 15,
+          "n": 15,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 97.38
+        },
+        {
+          "force_g": 1.0,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 99.17
+        },
+        {
+          "force_g": 1.4,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 99.1
+        }
+      ],
+      "peri": [
+        {
+          "force_g": 0.07,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "mean": 7.56
+          },
+          "scatter_median_of_person_medians": 0.0
+        },
+        {
+          "force_g": 0.16,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 37.5,
+            "q1": 0.0,
+            "q3": 60.0,
+            "mean": 35.69
+          },
+          "scatter_median_of_person_medians": 38.42
+        },
+        {
+          "force_g": 0.4,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 60.0,
+            "q1": 42.86,
+            "q3": 80.0,
+            "mean": 59.93
+          },
+          "scatter_median_of_person_medians": 63.33
+        },
+        {
+          "force_g": 0.6,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 83.33,
+            "q1": 60.0,
+            "q3": 100.0,
+            "mean": 77.63
+          },
+          "scatter_median_of_person_medians": 84.29
+        },
+        {
+          "force_g": 1.0,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 87.5,
+            "q1": 75.0,
+            "q3": 100.0,
+            "mean": 85.2
+          },
+          "scatter_median_of_person_medians": 86.61
+        },
+        {
+          "force_g": 1.4,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 100.0,
+            "q1": 100.0,
+            "q3": 100.0,
+            "mean": 96.44
+          },
+          "scatter_median_of_person_medians": 100.0
+        }
+      ],
+      "style": "gray highlight bands on 0.07, 0.4, 1.0, 1.4 g; equal force spacing"
+    },
+    "Fig3ver3": {
+      "title": "Kao+Pad fingerpad vs periungual On-touch; P61\u2013P75 and P91\u2013P105 periungual at 0.4 g only",
+      "fingerpad_point": "Kao: 1 digitized person value. Pad: 1 person median of 3 pad trials. Combined in one box.",
+      "peri_scatter": "1 person median of On-touch periungual trials",
+      "peri_box": "median of all On-touch periungual trial scores",
+      "pad_note": "PadData P91\u2013P105 squares remain at ALL pad forces (0.02\u20131.4 g), including 0.16/0.6. Only periungual CurData 0.16/0.6 from P61\u2013P105 are excluded.",
+      "tests": "None. This figure has no significance brackets.",
+      "fingerpad_boxes": [
+        {
+          "force_g": 0.02,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 64.71,
+          "q1": 37.14,
+          "q3": 80.83,
+          "mean": 57.21
+        },
+        {
+          "force_g": 0.04,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 80.0,
+          "q1": 43.75,
+          "q3": 100.0,
+          "mean": 69.17
+        },
+        {
+          "force_g": 0.07,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 85.25,
+          "q1": 71.88,
+          "q3": 100.0,
+          "mean": 82.03
+        },
+        {
+          "force_g": 0.16,
+          "n_kao_circles": 0,
+          "n_pad_squares": 15,
+          "n_box_points": 15,
+          "n": 15,
+          "median": 100.0,
+          "q1": 66.67,
+          "q3": 100.0,
+          "mean": 86.39
+        },
+        {
+          "force_g": 0.4,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 100.0,
+          "q1": 92.5,
+          "q3": 100.0,
+          "mean": 96.74
+        },
+        {
+          "force_g": 0.6,
+          "n_kao_circles": 0,
+          "n_pad_squares": 15,
+          "n_box_points": 15,
+          "n": 15,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 97.38
+        },
+        {
+          "force_g": 1.0,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 99.17
+        },
+        {
+          "force_g": 1.4,
+          "n_kao_circles": 5,
+          "n_pad_squares": 15,
+          "n_box_points": 20,
+          "n": 20,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "mean": 99.1
+        }
+      ],
+      "peri": [
+        {
+          "force_g": 0.07,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "mean": 7.56
+          },
+          "scatter_median_of_person_medians": 0.0
+        },
+        {
+          "force_g": 0.16,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 37.5,
+            "q1": 0.0,
+            "q3": 60.0,
+            "mean": 35.69
+          },
+          "scatter_median_of_person_medians": 38.42
+        },
+        {
+          "force_g": 0.4,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 60.0,
+            "q1": 42.86,
+            "q3": 80.0,
+            "mean": 59.93
+          },
+          "scatter_median_of_person_medians": 63.33
+        },
+        {
+          "force_g": 0.6,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 83.33,
+            "q1": 60.0,
+            "q3": 100.0,
+            "mean": 77.63
+          },
+          "scatter_median_of_person_medians": 84.29
+        },
+        {
+          "force_g": 1.0,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 87.5,
+            "q1": 75.0,
+            "q3": 100.0,
+            "mean": 85.2
+          },
+          "scatter_median_of_person_medians": 86.61
+        },
+        {
+          "force_g": 1.4,
+          "n_subjects": 30,
+          "n_scatter_points": 30,
+          "n_box_trials": 360,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "box_median_trial": {
+            "n": 360,
+            "median": 100.0,
+            "q1": 100.0,
+            "q3": 100.0,
+            "mean": 96.44
+          },
+          "scatter_median_of_person_medians": 100.0
+        }
+      ],
+      "style": "no gray bands; 0.02\u20130.04 g spacing compressed"
+    },
+    "pooled": {
+      "title": "Lateral (A+F) vs Proximal (C+D)",
+      "point": "subject \u00d7 area mean accuracy (In-air + On-touch trials averaged)",
+      "box": "median of those subject\u00d7area means",
+      "panels": [
+        {
+          "force_g": 0.16,
+          "groups": [
+            {
+              "group": "Off-nail",
+              "label": "Lateral (A+F)",
+              "n_subjects": 30,
+              "n_points": 60,
+              "cohort_n": {
+                "P1-P46": 30
+              },
+              "n": 60,
+              "median": 15.24,
+              "q1": 7.14,
+              "q3": 27.66,
+              "mean": 18.48
+            },
+            {
+              "group": "On-nail",
+              "label": "Proximal (C+D)",
+              "n_subjects": 30,
+              "n_points": 60,
+              "cohort_n": {
+                "P1-P46": 30
+              },
+              "n": 60,
+              "median": 32.05,
+              "q1": 17.41,
+              "q3": 44.15,
+              "mean": 32.34
+            }
+          ],
+          "test": {
+            "model": "Linear mixed-effects (REML): accuracy ~ Group, random intercept for subject. Observation = subject\u00d7area mean. Reference = Lateral/Off-nail (A+F), contrast = Proximal/On-nail (C+D).",
+            "p": 1.2896482923582477e-06,
+            "p_fmt": "< 0.0001",
+            "coef": 13.86,
+            "ci95": [
+              8.249,
+              19.471
+            ],
+            "stars": "***",
+            "shown_on_figure": true
+          }
+        },
+        {
+          "force_g": 0.4,
+          "groups": [
+            {
+              "group": "Off-nail",
+              "label": "Lateral (A+F)",
+              "n_subjects": 30,
+              "n_points": 60,
+              "cohort_n": {
+                "P61-P75": 15,
+                "P91-P105": 15
+              },
+              "n": 60,
+              "median": 43.57,
+              "q1": 34.55,
+              "q3": 52.41,
+              "mean": 40.84
+            },
+            {
+              "group": "On-nail",
+              "label": "Proximal (C+D)",
+              "n_subjects": 30,
+              "n_points": 60,
+              "cohort_n": {
+                "P61-P75": 15,
+                "P91-P105": 15
+              },
+              "n": 60,
+              "median": 62.5,
+              "q1": 53.68,
+              "q3": 67.59,
+              "mean": 60.68
+            }
+          ],
+          "test": {
+            "model": "Linear mixed-effects (REML): accuracy ~ Group, random intercept for subject. Observation = subject\u00d7area mean. Reference = Lateral/Off-nail (A+F), contrast = Proximal/On-nail (C+D).",
+            "p": 1.9130825277257652e-18,
+            "p_fmt": "< 0.0001",
+            "coef": 19.843,
+            "ci95": [
+              15.404,
+              24.281
+            ],
+            "stars": "***",
+            "shown_on_figure": true
+          }
+        },
+        {
+          "force_g": 0.6,
+          "groups": [
+            {
+              "group": "Off-nail",
+              "label": "Lateral (A+F)",
+              "n_subjects": 30,
+              "n_points": 60,
+              "cohort_n": {
+                "P1-P46": 30
+              },
+              "n": 60,
+              "median": 62.95,
+              "q1": 45.07,
+              "q3": 79.13,
+              "mean": 61.59
+            },
+            {
+              "group": "On-nail",
+              "label": "Proximal (C+D)",
+              "n_subjects": 30,
+              "n_points": 60,
+              "cohort_n": {
+                "P1-P46": 30
+              },
+              "n": 60,
+              "median": 66.73,
+              "q1": 58.59,
+              "q3": 81.25,
+              "mean": 68.6
+            }
+          ],
+          "test": {
+            "model": "Linear mixed-effects (REML): accuracy ~ Group, random intercept for subject. Observation = subject\u00d7area mean. Reference = Lateral/Off-nail (A+F), contrast = Proximal/On-nail (C+D).",
+            "p": 0.0024307041205135866,
+            "p_fmt": "0.002",
+            "coef": 7.01,
+            "ci95": [
+              2.478,
+              11.542
+            ],
+            "stars": "**",
+            "shown_on_figure": true
+          }
+        },
+        {
+          "force_g": 1.0,
+          "groups": [
+            {
+              "group": "Off-nail",
+              "label": "Lateral (A+F)",
+              "n_subjects": 30,
+              "n_points": 60,
+              "cohort_n": {
+                "P1-P46": 30
+              },
+              "n": 60,
+              "median": 85.06,
+              "q1": 76.74,
+              "q3": 92.26,
+              "mean": 82.48
+            },
+            {
+              "group": "On-nail",
+              "label": "Proximal (C+D)",
+              "n_subjects": 30,
+              "n_points": 60,
+              "cohort_n": {
+                "P1-P46": 30
+              },
+              "n": 60,
+              "median": 89.29,
+              "q1": 81.15,
+              "q3": 95.83,
+              "mean": 87.0
+            }
+          ],
+          "test": {
+            "model": "Linear mixed-effects (REML): accuracy ~ Group, random intercept for subject. Observation = subject\u00d7area mean. Reference = Lateral/Off-nail (A+F), contrast = Proximal/On-nail (C+D).",
+            "p": 0.021634519839878137,
+            "p_fmt": "0.022",
+            "coef": 4.523,
+            "ci95": [
+              0.663,
+              8.382
+            ],
+            "stars": "*",
+            "shown_on_figure": true
+          }
+        }
+      ]
+    }
+  }
+}

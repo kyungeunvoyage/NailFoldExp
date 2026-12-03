@@ -1,0 +1,700 @@
+{
+  "Fig2": {
+    "boxes": [
+      {
+        "force_g": 0.07,
+        "condition": "In-air",
+        "n_subjects": 30,
+        "n_points": 360,
+        "cohort_n": {
+          "P1-P46": 30
+        },
+        "n": 360,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "mean": 5.41
+      },
+      {
+        "force_g": 0.07,
+        "condition": "On-touch (Mid)",
+        "n_subjects": 30,
+        "n_points": 360,
+        "cohort_n": {
+          "P1-P46": 30
+        },
+        "n": 360,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "mean": 7.56
+      },
+      {
+        "force_g": 0.16,
+        "condition": "In-air",
+        "n_subjects": 60,
+        "n_points": 720,
+        "cohort_n": {
+          "P1-P46": 30,
+          "P61-P75": 15,
+          "P91-P105": 15
+        },
+        "n": 720,
+        "median": 16.67,
+        "q1": 0.0,
+        "q3": 40.0,
+        "mean": 22.55
+      },
+      {
+        "force_g": 0.16,
+        "condition": "On-touch (Mid)",
+        "n_subjects": 60,
+        "n_points": 720,
+        "cohort_n": {
+          "P1-P46": 30,
+          "P61-P75": 15,
+          "P91-P105": 15
+        },
+        "n": 720,
+        "median": 33.33,
+        "q1": 0.0,
+        "q3": 57.14,
+        "mean": 33.49
+      },
+      {
+        "force_g": 0.4,
+        "condition": "In-air",
+        "n_subjects": 30,
+        "n_points": 360,
+        "cohort_n": {
+          "P61-P75": 15,
+          "P91-P105": 15
+        },
+        "n": 360,
+        "median": 42.86,
+        "q1": 33.33,
+        "q3": 60.0,
+        "mean": 46.58
+      },
+      {
+        "force_g": 0.4,
+        "condition": "On-touch (Mid)",
+        "n_subjects": 30,
+        "n_points": 360,
+        "cohort_n": {
+          "P61-P75": 15,
+          "P91-P105": 15
+        },
+        "n": 360,
+        "median": 60.0,
+        "q1": 42.86,
+        "q3": 80.0,
+        "mean": 59.93
+      },
+      {
+        "force_g": 0.6,
+        "condition": "In-air",
+        "n_subjects": 60,
+        "n_points": 720,
+        "cohort_n": {
+          "P1-P46": 30,
+          "P61-P75": 15,
+          "P91-P105": 15
+        },
+        "n": 720,
+        "median": 60.0,
+        "q1": 37.5,
+        "q3": 83.33,
+        "mean": 59.01
+      },
+      {
+        "force_g": 0.6,
+        "condition": "On-touch (Mid)",
+        "n_subjects": 60,
+        "n_points": 720,
+        "cohort_n": {
+          "P1-P46": 30,
+          "P61-P75": 15,
+          "P91-P105": 15
+        },
+        "n": 720,
+        "median": 80.0,
+        "q1": 60.0,
+        "q3": 100.0,
+        "mean": 73.4
+      },
+      {
+        "force_g": 1.0,
+        "condition": "In-air",
+        "n_subjects": 30,
+        "n_points": 360,
+        "cohort_n": {
+          "P1-P46": 30
+        },
+        "n": 360,
+        "median": 100.0,
+        "q1": 80.0,
+        "q3": 100.0,
+        "mean": 87.34
+      },
+      {
+        "force_g": 1.0,
+        "condition": "On-touch (Mid)",
+        "n_subjects": 30,
+        "n_points": 360,
+        "cohort_n": {
+          "P1-P46": 30
+        },
+        "n": 360,
+        "median": 87.5,
+        "q1": 75.0,
+        "q3": 100.0,
+        "mean": 85.2
+      },
+      {
+        "force_g": 1.4,
+        "condition": "In-air",
+        "n_subjects": 30,
+        "n_points": 360,
+        "cohort_n": {
+          "P1-P46": 30
+        },
+        "n": 360,
+        "median": 100.0,
+        "q1": 100.0,
+        "q3": 100.0,
+        "mean": 96.73
+      },
+      {
+        "force_g": 1.4,
+        "condition": "On-touch (Mid)",
+        "n_subjects": 30,
+        "n_points": 360,
+        "cohort_n": {
+          "P1-P46": 30
+        },
+        "n": 360,
+        "median": 100.0,
+        "q1": 100.0,
+        "q3": 100.0,
+        "mean": 96.44
+      }
+    ],
+    "tests": [
+      {
+        "force_g": 0.07,
+        "p": 0.04771542172897754,
+        "p_fmt": "0.048",
+        "coef": 2.147,
+        "stars": "*",
+        "stars_on_figure": "not shown (p \u2265 0.001)",
+        "shown": false
+      },
+      {
+        "force_g": 0.16,
+        "p": 5.331652410551874e-16,
+        "p_fmt": "< 0.0001",
+        "coef": 10.938,
+        "stars": "***",
+        "stars_on_figure": "***",
+        "shown": true
+      },
+      {
+        "force_g": 0.4,
+        "p": 2.0357067258019164e-13,
+        "p_fmt": "< 0.0001",
+        "coef": 13.354,
+        "stars": "***",
+        "stars_on_figure": "***",
+        "shown": true
+      },
+      {
+        "force_g": 0.6,
+        "p": 3.206990756706436e-27,
+        "p_fmt": "< 0.0001",
+        "coef": 14.386,
+        "stars": "***",
+        "stars_on_figure": "***",
+        "shown": true
+      },
+      {
+        "force_g": 1.0,
+        "p": 0.08856668521888511,
+        "p_fmt": "0.089",
+        "coef": -2.136,
+        "stars": "n.s.",
+        "stars_on_figure": "not shown (p \u2265 0.001)",
+        "shown": false
+      },
+      {
+        "force_g": 1.4,
+        "p": 0.6521000245039374,
+        "p_fmt": "0.652",
+        "coef": -0.291,
+        "stars": "n.s.",
+        "stars_on_figure": "not shown (p \u2265 0.001)",
+        "shown": false
+      }
+    ]
+  },
+  "peri": [
+    {
+      "force_g": 0.07,
+      "n_subjects": 30,
+      "n_scatter": 30,
+      "n_box_trials": 360,
+      "cohort_n": {
+        "P1-P46": 30
+      },
+      "box": {
+        "n": 360,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "mean": 7.56
+      },
+      "person_median_of_medians": 0.0
+    },
+    {
+      "force_g": 0.16,
+      "n_subjects": 60,
+      "n_scatter": 60,
+      "n_box_trials": 720,
+      "cohort_n": {
+        "P1-P46": 30,
+        "P61-P75": 15,
+        "P91-P105": 15
+      },
+      "box": {
+        "n": 720,
+        "median": 33.33,
+        "q1": 0.0,
+        "q3": 57.14,
+        "mean": 33.49
+      },
+      "person_median_of_medians": 29.76
+    },
+    {
+      "force_g": 0.4,
+      "n_subjects": 30,
+      "n_scatter": 30,
+      "n_box_trials": 360,
+      "cohort_n": {
+        "P61-P75": 15,
+        "P91-P105": 15
+      },
+      "box": {
+        "n": 360,
+        "median": 60.0,
+        "q1": 42.86,
+        "q3": 80.0,
+        "mean": 59.93
+      },
+      "person_median_of_medians": 63.33
+    },
+    {
+      "force_g": 0.6,
+      "n_subjects": 60,
+      "n_scatter": 60,
+      "n_box_trials": 720,
+      "cohort_n": {
+        "P1-P46": 30,
+        "P61-P75": 15,
+        "P91-P105": 15
+      },
+      "box": {
+        "n": 720,
+        "median": 80.0,
+        "q1": 60.0,
+        "q3": 100.0,
+        "mean": 73.4
+      },
+      "person_median_of_medians": 73.33
+    },
+    {
+      "force_g": 1.0,
+      "n_subjects": 30,
+      "n_scatter": 30,
+      "n_box_trials": 360,
+      "cohort_n": {
+        "P1-P46": 30
+      },
+      "box": {
+        "n": 360,
+        "median": 87.5,
+        "q1": 75.0,
+        "q3": 100.0,
+        "mean": 85.2
+      },
+      "person_median_of_medians": 86.61
+    },
+    {
+      "force_g": 1.4,
+      "n_subjects": 30,
+      "n_scatter": 30,
+      "n_box_trials": 360,
+      "cohort_n": {
+        "P1-P46": 30
+      },
+      "box": {
+        "n": 360,
+        "median": 100.0,
+        "q1": 100.0,
+        "q3": 100.0,
+        "mean": 96.44
+      },
+      "person_median_of_medians": 100.0
+    }
+  ],
+  "kao_04": [
+    {
+      "force_g": 0.02,
+      "n": 5,
+      "median": 20.0,
+      "q1": 8.0,
+      "q3": 58.0,
+      "mean": 28.8
+    },
+    {
+      "force_g": 0.04,
+      "n": 5,
+      "median": 85.0,
+      "q1": 75.0,
+      "q3": 95.0,
+      "mean": 80.0
+    },
+    {
+      "force_g": 0.07,
+      "n": 5,
+      "median": 80.0,
+      "q1": 78.0,
+      "q3": 83.0,
+      "mean": 74.2
+    },
+    {
+      "force_g": 0.4,
+      "n": 5,
+      "median": 93.0,
+      "q1": 91.0,
+      "q3": 100.0,
+      "mean": 94.8
+    }
+  ],
+  "kao_all": [
+    {
+      "force_g": 0.02,
+      "n": 5,
+      "median": 20.0,
+      "q1": 8.0,
+      "q3": 58.0,
+      "mean": 28.8
+    },
+    {
+      "force_g": 0.04,
+      "n": 5,
+      "median": 85.0,
+      "q1": 75.0,
+      "q3": 95.0,
+      "mean": 80.0
+    },
+    {
+      "force_g": 0.07,
+      "n": 5,
+      "median": 80.0,
+      "q1": 78.0,
+      "q3": 83.0,
+      "mean": 74.2
+    },
+    {
+      "force_g": 0.4,
+      "n": 5,
+      "median": 93.0,
+      "q1": 91.0,
+      "q3": 100.0,
+      "mean": 94.8
+    },
+    {
+      "force_g": 1.0,
+      "n": 5,
+      "median": 100.0,
+      "q1": 100.0,
+      "q3": 100.0,
+      "mean": 100.0
+    },
+    {
+      "force_g": 1.4,
+      "n": 5,
+      "median": 100.0,
+      "q1": 100.0,
+      "q3": 100.0,
+      "mean": 96.4
+    }
+  ],
+  "fingerpad": [
+    {
+      "force_g": 0.02,
+      "n_kao": 5,
+      "n_pad": 15,
+      "n_box": 20,
+      "n": 20,
+      "median": 64.71,
+      "q1": 37.14,
+      "q3": 80.83,
+      "mean": 57.21
+    },
+    {
+      "force_g": 0.04,
+      "n_kao": 5,
+      "n_pad": 15,
+      "n_box": 20,
+      "n": 20,
+      "median": 80.0,
+      "q1": 43.75,
+      "q3": 100.0,
+      "mean": 69.17
+    },
+    {
+      "force_g": 0.07,
+      "n_kao": 5,
+      "n_pad": 15,
+      "n_box": 20,
+      "n": 20,
+      "median": 85.25,
+      "q1": 71.88,
+      "q3": 100.0,
+      "mean": 82.03
+    },
+    {
+      "force_g": 0.16,
+      "n_kao": 0,
+      "n_pad": 15,
+      "n_box": 15,
+      "n": 15,
+      "median": 100.0,
+      "q1": 66.67,
+      "q3": 100.0,
+      "mean": 86.39
+    },
+    {
+      "force_g": 0.4,
+      "n_kao": 5,
+      "n_pad": 15,
+      "n_box": 20,
+      "n": 20,
+      "median": 100.0,
+      "q1": 92.5,
+      "q3": 100.0,
+      "mean": 96.74
+    },
+    {
+      "force_g": 0.6,
+      "n_kao": 0,
+      "n_pad": 15,
+      "n_box": 15,
+      "n": 15,
+      "median": 100.0,
+      "q1": 100.0,
+      "q3": 100.0,
+      "mean": 97.38
+    },
+    {
+      "force_g": 1.0,
+      "n_kao": 5,
+      "n_pad": 15,
+      "n_box": 20,
+      "n": 20,
+      "median": 100.0,
+      "q1": 100.0,
+      "q3": 100.0,
+      "mean": 99.17
+    },
+    {
+      "force_g": 1.4,
+      "n_kao": 5,
+      "n_pad": 15,
+      "n_box": 20,
+      "n": 20,
+      "median": 100.0,
+      "q1": 100.0,
+      "q3": 100.0,
+      "mean": 99.1
+    }
+  ],
+  "n_pad": 15,
+  "pooled": [
+    {
+      "force_g": 0.16,
+      "groups": [
+        {
+          "label": "Lateral (A+F)",
+          "n_subjects": 60,
+          "n_points": 120,
+          "cohort_n": {
+            "P1-P46": 30,
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "n": 120,
+          "median": 11.61,
+          "q1": 3.57,
+          "q3": 20.71,
+          "mean": 15.26
+        },
+        {
+          "label": "Proximal (C+D)",
+          "n_subjects": 60,
+          "n_points": 120,
+          "cohort_n": {
+            "P1-P46": 30,
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "n": 120,
+          "median": 36.38,
+          "q1": 22.9,
+          "q3": 45.29,
+          "mean": 35.68
+        }
+      ],
+      "test": {
+        "p": 3.470049050155124e-25,
+        "p_fmt": "< 0.0001",
+        "coef": 20.426,
+        "ci95": [
+          16.565,
+          24.287
+        ],
+        "stars": "***"
+      }
+    },
+    {
+      "force_g": 0.4,
+      "groups": [
+        {
+          "label": "Lateral (A+F)",
+          "n_subjects": 30,
+          "n_points": 60,
+          "cohort_n": {
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "n": 60,
+          "median": 43.57,
+          "q1": 34.55,
+          "q3": 52.41,
+          "mean": 40.78
+        },
+        {
+          "label": "Proximal (C+D)",
+          "n_subjects": 30,
+          "n_points": 60,
+          "cohort_n": {
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "n": 60,
+          "median": 62.5,
+          "q1": 53.68,
+          "q3": 67.59,
+          "mean": 60.74
+        }
+      ],
+      "test": {
+        "p": 8.58883485143339e-19,
+        "p_fmt": "< 0.0001",
+        "coef": 19.954,
+        "ci95": [
+          15.536,
+          24.373
+        ],
+        "stars": "***"
+      }
+    },
+    {
+      "force_g": 0.6,
+      "groups": [
+        {
+          "label": "Lateral (A+F)",
+          "n_subjects": 60,
+          "n_points": 120,
+          "cohort_n": {
+            "P1-P46": 30,
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "n": 120,
+          "median": 57.26,
+          "q1": 43.97,
+          "q3": 68.36,
+          "mean": 57.34
+        },
+        {
+          "label": "Proximal (C+D)",
+          "n_subjects": 60,
+          "n_points": 120,
+          "cohort_n": {
+            "P1-P46": 30,
+            "P61-P75": 15,
+            "P91-P105": 15
+          },
+          "n": 120,
+          "median": 72.54,
+          "q1": 63.57,
+          "q3": 82.5,
+          "mean": 71.74
+        }
+      ],
+      "test": {
+        "p": 2.630510781000077e-16,
+        "p_fmt": "< 0.0001",
+        "coef": 14.395,
+        "ci95": [
+          10.949,
+          17.84
+        ],
+        "stars": "***"
+      }
+    },
+    {
+      "force_g": 1.0,
+      "groups": [
+        {
+          "label": "Lateral (A+F)",
+          "n_subjects": 30,
+          "n_points": 60,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 60,
+          "median": 85.06,
+          "q1": 76.74,
+          "q3": 92.26,
+          "mean": 82.48
+        },
+        {
+          "label": "Proximal (C+D)",
+          "n_subjects": 30,
+          "n_points": 60,
+          "cohort_n": {
+            "P1-P46": 30
+          },
+          "n": 60,
+          "median": 89.29,
+          "q1": 81.15,
+          "q3": 95.83,
+          "mean": 87.0
+        }
+      ],
+      "test": {
+        "p": 0.021634519839878137,
+        "p_fmt": "0.022",
+        "coef": 4.523,
+        "ci95": [
+          0.663,
+          8.382
+        ],
+        "stars": "*"
+      }
+    }
+  ]
+}

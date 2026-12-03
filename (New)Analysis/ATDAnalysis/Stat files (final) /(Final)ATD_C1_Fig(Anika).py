@@ -109,6 +109,11 @@ REGION_BOX_WIDTH = 0.55  # sns ``width`` on Fig2 (5 forces, 2 hues)
 FIG2_DODGED_BOX_WIDTH = REGION_BOX_WIDTH / 2  # one In-air / On-touch box (≈0.275 data units)
 FIG3_GROUP_HALF_WIDTH = 0.55  # x tolerance when shifting a whole force group to its tick
 FIG3_STRIP_JITTER_FRAC = 0.38   # |dx| ≤ this × half box width — strip stays centered in box
+# Fig3ver Kao + pad + peri: one box width, same dodge span at every force
+FIG3_SHARED_BOX_WIDTH = 0.26
+FIG3_SHARED_DODGE_HALF = 0.38
+FIG3_PAIR_DODGE_HALF = FIG3_SHARED_DODGE_HALF / 2.0  # 2 boxes sit closer than 3
+FIG3_FORCE_GUTTER = 0.42  # white gap between gray force bands
 
 # Fig2: In-air vs On-touch LME brackets (pattern from ATD_Stats.py)
 FIG2_REF_CONDITION = "In-air"
@@ -127,21 +132,33 @@ def fig3_hue_dodge_half(n_forces):
     return sns_boxplot_width(n_forces) / 3.0
 
 
-def assign_fig3_plot_x(df_plot, force_to_idx, source_order, n_forces):
+def assign_fig3_plot_x(df_plot, force_to_idx, source_order, n_forces, dodge_half=None):
     """
     x = tick index (0, 1, 2, …) for each stimulus force.
 
-    Exception: forces with both Kao + Periungual (0.07 g) dodge left/right of the tick.
+    One source sits on the tick. Two sources dodge left/right (Kao / Peri).
+    Three+ sources (Kao, this-study pad, Peri) share the same left–right span.
     """
-    half = fig3_hue_dodge_half(n_forces)
-    src_counts = df_plot.groupby("Force_Val")["Source"].nunique()
-    cats = df_plot["Force_Val"].map(force_to_idx).astype(float)
-    dual = df_plot["Force_Val"].map(src_counts) >= 2
-    is_first = df_plot["Source"] == source_order[0]
-    x = cats.copy()
-    x = np.where(dual & is_first, cats - half, x)
-    x = np.where(dual & ~is_first, cats + half, x)
+    half = fig3_hue_dodge_half(n_forces) if dodge_half is None else float(dodge_half)
     df_plot = df_plot.copy()
+    cats = df_plot["Force_Val"].map(force_to_idx).astype(float).to_numpy()
+    src = df_plot["Source"].to_numpy()
+    fvals = df_plot["Force_Val"].to_numpy()
+    x = cats.copy()
+    for fval in df_plot["Force_Val"].unique():
+        present = [s for s in source_order if np.any((fvals == fval) & (src == s))]
+        n = len(present)
+        if n <= 1:
+            continue
+        if n == 2:
+            pair = half * 0.5 if dodge_half is not None else half
+            offsets = {present[0]: -pair, present[1]: +pair}
+        else:
+            offs = np.linspace(-half, half, n)
+            offsets = {s: float(o) for s, o in zip(present, offs)}
+        mask_f = fvals == fval
+        for s, o in offsets.items():
+            x[mask_f & (src == s)] = cats[mask_f & (src == s)] + o
     df_plot["Plot_X"] = x
     return df_plot
 
@@ -211,7 +228,8 @@ def _style_flat_boxplot_group(bp, index):
     med.set_solid_capstyle("butt")
 
 
-def finish_boxplot_styling(bp, flat_flags, sources, source_order, hollow_source=None):
+def finish_boxplot_styling(bp, flat_flags, sources, source_order, hollow_source=None,
+                          hide_flat=True):
     """Black whiskers everywhere; flat groups keep whiskers (no axis snap)."""
     if bp is None:
         return
@@ -227,7 +245,10 @@ def finish_boxplot_styling(bp, flat_flags, sources, source_order, hollow_source=
                 line.set_linewidth(cap_lw)
                 line.set_solid_capstyle("butt")
         if flat_flags[i]:
-            _style_flat_boxplot_group(bp, i)
+            if hide_flat:
+                _style_flat_boxplot_group(bp, i)
+            else:
+                _expand_flat_box_patch(bp["boxes"][i], min_yspan=2.0)
 
 
 def _snap_boxplot_group_to_x(bp, index, target_x):
@@ -318,6 +339,8 @@ def draw_fig3_stripplot(
     partial_subjects=None,
     square_subjects=None,
     square_source=None,
+    star_subjects=None,
+    star_source=None,
 ):
     """Strip points at ``Plot_X``; narrow centered jitter inside each box.
 
@@ -328,10 +351,14 @@ def draw_fig3_stripplot(
                       Takes priority over partial_subjects / triangle_keys.
     square_source:    if set, squares apply only to this Source (fingerpad / Kao),
                       so periungual rows with the same participant ID stay triangles.
+    star_subjects:    set of participant IDs → those points use '*' (Kao / Anika).
+                      Applied after squares; remaining Kao points become stars.
+    star_source:      if set, stars apply only to this Source.
     """
     rng = np.random.default_rng(seed)
     half_span = (box_width / 2) * jitter_frac
     sq_ids = set(square_subjects) if square_subjects is not None else set()
+    star_ids = set(star_subjects) if star_subjects is not None else set()
     for src in source_order:
         sub = df_plot[df_plot["Source"] == src]
         if sub.empty:
@@ -348,6 +375,7 @@ def draw_fig3_stripplot(
         xs_circ, ys_circ = [], []
         xs_tri,  ys_tri  = [], []
         xs_sq,   ys_sq   = [], []
+        xs_star, ys_star = [], []
         for _, grp in sub.groupby("Plot_X", sort=False):
             x0   = float(grp["Plot_X"].iloc[0])
             fval = float(grp["Force_Val"].iloc[0]) if "Force_Val" in grp.columns else None
@@ -360,6 +388,14 @@ def draw_fig3_stripplot(
                 xs_sq.append(x0 + _centered_strip_offsets(len(y_sq), half_span, rng))
                 ys_sq.append(y_sq)
                 grp = grp.loc[~mask_sq]
+
+            use_star = bool(star_ids) and (star_source is None or src == star_source)
+            mask_star = grp["Participant"].isin(star_ids) if has_pid and use_star else None
+            if mask_star is not None and mask_star.any():
+                y_st = grp.loc[mask_star, "Score"].to_numpy(dtype=float)
+                xs_star.append(x0 + _centered_strip_offsets(len(y_st), half_span, rng))
+                ys_star.append(y_st)
+                grp = grp.loc[~mask_star]
 
             if grp.empty:
                 continue
@@ -397,6 +433,13 @@ def draw_fig3_stripplot(
                 xs, ys, c=[rgba]*len(xs), s=(size * 1.25) ** 2, marker="s",
                 linewidths=0.45, edgecolors=BLACK, alpha=alpha,
                 zorder=4, clip_on=False,
+            )
+        if xs_star:
+            xst = np.concatenate(xs_star); yst = np.concatenate(ys_star)
+            ax.scatter(
+                xst, yst, c=[rgba]*len(xst), s=(size * 2.1) ** 2, marker="*",
+                linewidths=0.35, edgecolors=BLACK, alpha=alpha,
+                zorder=5, clip_on=False,
             )
 
 
@@ -631,12 +674,13 @@ def apply_accuracy_y_spine_bounds(ax):
 
 
 def finalize_accuracy_axes(fig, ax, n_x, xticks, xticklabels, leg_handles, ylim_top=None,
-                           legend_handler_map=None):
+                           legend_handler_map=None, x_positions=None):
     """Shared axis format for Fig1–3 and 10559A export."""
+    xs = list(x_positions) if x_positions is not None else list(range(n_x))
     ax.set_xlabel("Stimulus Force (g)", fontsize=FONT_LABEL, labelpad=FIG_AXIS_LABELPAD)
     ax.set_ylabel("Detection Accuracy (%)", fontsize=FONT_LABEL, labelpad=FIG_AXIS_LABELPAD)
-    ax.set_xlim(-0.5, n_x - 0.5)
-    ax.set_xticks(xticks)
+    ax.set_xlim(xs[0] - 0.5, xs[-1] + 0.5)
+    ax.set_xticks(xticks if x_positions is None else xs)
     ax.set_xticklabels(xticklabels, fontsize=FONT_TICK)
     add_legend_outside(
         fig, ax, leg_handles, ncol=2,
@@ -646,7 +690,7 @@ def finalize_accuracy_axes(fig, ax, n_x, xticks, xticklabels, leg_handles, ylim_
     set_detection_accuracy_ylim(ax, ylim_top=ylim_top)
     sns.despine(ax=ax)
     apply_accuracy_y_spine_bounds(ax)
-    add_inward_tick_guides(ax, n_x)
+    add_inward_tick_guides(ax, n_x, x_positions=xs)
     apply_accuracy_y_spine_bounds(ax)
 
 
@@ -802,9 +846,10 @@ def y_tick_frac_match_x(ax, x_tick_frac=None):
     return x_tick_frac * bbox.height / bbox.width
 
 
-def add_inward_tick_guides(ax, n_x):
+def add_inward_tick_guides(ax, n_x, x_positions=None):
     """Short inward guides at each x/y label (matplotlib ticks fail on sns categorical axes)."""
-    ax.set_xticks(range(n_x))
+    xs = list(x_positions) if x_positions is not None else list(range(n_x))
+    ax.set_xticks(xs)
     ax.grid(False)
     ax.tick_params(axis="both", which="both", length=0, labelsize=FONT_TICK)
 
@@ -815,7 +860,7 @@ def add_inward_tick_guides(ax, n_x):
     frac_x = TICK_LEN_AXES
     frac_y = y_tick_frac_match_x(ax, frac_x)
 
-    for xi in range(n_x):
+    for xi in xs:
         ax.plot(
             [xi, xi], [0, frac_x],
             color=BLACK, linewidth=1.0, solid_capstyle="butt",
@@ -1244,12 +1289,12 @@ def apply_scatter_hsb_brightness(
 # =============================================================================
 KAO_PAINT_RAW = {
     # force(g) : [P1, P2, P3, P4, P5]
-    0.02: [  0,   8,  20,  58,  58],
-    0.04: [ 45,  75,  85,  95, 100],
-    0.07: [ 35,  78,  80,  83,  95],
-    0.40: [ 90,  91,  93, 100, 100],
+    0.02: [  0,   35,  50,  67,  90],
+    0.04: [ 0,  65,  79,  85, 90],
+    0.07: [ 60,  70,  79,  80,  95],
+    0.40: [ 50,  100,  100, 100, 100],
     1.00: [100, 100, 100, 100, 100],
-    1.40: [ 82, 100, 100, 100, 100],
+    1.40: [ 100, 100, 100, 100, 100],
 }
 KAO_N = 5
 
@@ -1286,20 +1331,21 @@ df_raw = df_raw[df_raw["Condition"] != "On-touch (Soft)"]
 df_raw = df_raw[df_raw["Area"].isin(["A", "B", "C", "D", "E", "F"])].copy()
 df_raw["Force_Val"] = df_raw["Force"].str.extract(r"(\d+\.?\d*)").astype(float)
 
-# Partial-protocol participants: any subject with numeric ID >= 61
-# (they only ran 0.16, 0.4, 0.6 g conditions)
+# Partial-protocol participants: numeric ID >= 61 (P61–P75 and P91–P105).
+# They ran 0.16 / 0.4 / 0.6 g (not 0.07 / 1.0 / 1.4).
+# df_raw_full: keep those three forces (Final2, all data combined).
+# df_raw: 0.4 g only (Final).
 _subj_col_raw = "SubjectID" if "SubjectID" in df_raw.columns else "Subject"
 _subj_nums    = df_raw[_subj_col_raw].str.extract(r"(\d+)")[0].astype(int)
 _PARTIAL_SUBJ = set(df_raw.loc[_subj_nums >= 61, _subj_col_raw].unique())
-_is_partial   = df_raw[_subj_col_raw].isin(_PARTIAL_SUBJ)
-df_raw = df_raw[~_is_partial | (df_raw["Force_Val"].isin([0.16, 0.4, 0.6]))].copy()
-# P91+: periungual add-on at 0.4 g only (drop their 0.16 / 0.6 g)
 _P04_ONLY_SUBJ = set(df_raw.loc[_subj_nums >= 91, _subj_col_raw].unique())
-_is_p04_only = df_raw[_subj_col_raw].isin(_P04_ONLY_SUBJ)
-df_raw = df_raw[~_is_p04_only | np.isclose(df_raw["Force_Val"], 0.4)].copy()
+_is_partial   = df_raw[_subj_col_raw].isin(_PARTIAL_SUBJ)
+df_raw = df_raw[~_is_partial | df_raw["Force_Val"].isin([0.16, 0.4, 0.6])].copy()
+df_raw_full = df_raw.copy()
+df_raw = df_raw[~_is_partial | np.isclose(df_raw["Force_Val"], 0.4)].copy()
 print(f"Partial-protocol subjects (n={len(_PARTIAL_SUBJ)}): {sorted(_PARTIAL_SUBJ)}")
 print(f"0.4 g-only subjects (n={len(_P04_ONLY_SUBJ)}): {sorted(_P04_ONLY_SUBJ)}")
-print(f"After partial-subject filter: {len(df_raw)} rows")
+print(f"After 0.4 g-only filter (Final): {len(df_raw)} rows; full (Final2): {len(df_raw_full)} rows")
 
 SUBJECT_COL = "SubjectID" if "SubjectID" in df_raw.columns else "Subject"
 n_subjects = df_raw[SUBJECT_COL].nunique() if SUBJECT_COL in df_raw.columns else len(all_files)
@@ -1312,6 +1358,7 @@ def calc_score(row):
 
 
 df_raw["Score"] = df_raw.apply(calc_score, axis=1)
+df_raw_full["Score"] = df_raw_full.apply(calc_score, axis=1)
 
 # Fingerpad ATD (this study) — scored with the same relative-accuracy rule
 pad_files = sorted(glob.glob(PAD_FILE_PATTERN))
@@ -1351,13 +1398,15 @@ def xspan(forces_sub, all_forces, pad=0.48):
 
 
 def force_highlight_xspan(force_val, combined_forces, n_forces, box_w,
-                          edge_pad_left=0.06, edge_pad_right=0.06):
+                          edge_pad_left=0.06, edge_pad_right=0.06,
+                          force_xs=None, dodge_half=None):
     """x span covering all dodged boxes at one force tick (e.g. 0.07 g Kao + Peri)."""
     forces = list(combined_forces)
     if force_val not in forces:
         return None
-    cat = forces.index(force_val)
-    half = fig3_hue_dodge_half(n_forces)
+    i = forces.index(force_val)
+    cat = float(force_xs[i]) if force_xs is not None else float(i)
+    half = fig3_hue_dodge_half(n_forces) if dodge_half is None else float(dodge_half)
     xlo = cat - half - box_w / 2 - edge_pad_left
     xhi = cat + half + box_w / 2 + edge_pad_right
     return (xlo, xhi)
@@ -1381,14 +1430,20 @@ def _resolve_highlight_span_overlaps(spans, *, min_gap=0.04):
 
 def draw_force_highlight_background(ax, highlight_forces, combined_forces, n_forces, box_w,
                                     color="#B0B0B0", alpha=0.10,
-                                    force_edge_pad=None, min_band_gap=0.04):
+                                    force_edge_pad=None, min_band_gap=0.04,
+                                    force_xs=None, dodge_half=None,
+                                    dodge_half_by_force=None):
     """Light vertical band behind the plot — fill only, no border."""
     if not highlight_forces:
         return
     fill = mcolors.to_rgba(color, alpha)
     band_trans = blended_transform_factory(ax.transData, ax.transAxes)
-    pad_default = 0.06
-    pad_map = force_edge_pad or {}
+    if isinstance(force_edge_pad, (int, float)):
+        pad_default = float(force_edge_pad)
+        pad_map = {}
+    else:
+        pad_default = 0.06
+        pad_map = force_edge_pad or {}
     spans = []
     for f in highlight_forces:
         pad_spec = pad_map.get(f, pad_default)
@@ -1399,9 +1454,15 @@ def draw_force_highlight_background(ax, highlight_forces, combined_forces, n_for
             pad_right = pad_spec.get("right", pad_default)
         else:
             pad_left = pad_right = float(pad_spec)
+        half_f = dodge_half
+        if dodge_half_by_force:
+            half_f = dodge_half_by_force.get(
+                f, dodge_half_by_force.get(float(f), dodge_half),
+            )
         span = force_highlight_xspan(
             f, combined_forces, n_forces, box_w,
             edge_pad_left=pad_left, edge_pad_right=pad_right,
+            force_xs=force_xs, dodge_half=half_f,
         )
         if span:
             spans.append((f, span))
@@ -1446,9 +1507,15 @@ def plot_kao_vs_periungual(df_periungual, peri_label, peri_color, save_stem,
                            extra_square_df=None,
                            square_label=None,
                            square_subjects=None,
+                           star_subjects=None,
+                           star_label=None,
+                           peri_circle_label=None,
+                           peri_triangle_label=None,
                            kao_legend_label=None,
                            figsize=None,
-                           preserve_aspect=False):
+                           preserve_aspect=False,
+                           force_x_gaps=None,
+                           default_force_gap=1.0):
     """Box/strip plot: Kao fingerpad No-paint vs one periungual condition.
 
     kao_df_override: replace module-level df_kao_plot with a custom Kao DataFrame.
@@ -1461,6 +1528,8 @@ def plot_kao_vs_periungual(df_periungual, peri_label, peri_color, save_stem,
     kao_legend_label: override the hollow-box legend text (default KAO_LABEL).
     figsize:         override FIG_SIZE (inches).
     preserve_aspect: keep the drawn aspect on export instead of the 2-col canvas.
+    force_x_gaps:    optional {(prev_force, next_force): gap} to override the default
+                     unit spacing between adjacent force ticks.
     """
     df_peri = df_periungual.copy()
     df_peri["Source"] = peri_label
@@ -1487,13 +1556,76 @@ def plot_kao_vs_periungual(df_periungual, peri_label, peri_color, save_stem,
         )
 
     n_forces = len(combined_forces)
-    force_to_idx = {f: i for i, f in enumerate(combined_forces)}
+    extra_sources = []
+    for s in df_plot["Source"].unique():
+        if s not in (KAO_LABEL, peri_label) and s not in extra_sources:
+            extra_sources.append(s)
+    source_order = [
+        s for s in [KAO_LABEL, *extra_sources, peri_label]
+        if s in set(df_plot["Source"].unique())
+    ]
+    if extra_sources:
+        box_w = FIG3_SHARED_BOX_WIDTH
+        dodge_half = FIG3_SHARED_DODGE_HALF
+    else:
+        box_w = mpl_boxplot_width(n_forces)
+        dodge_half = None
+
+    def _n_src(fval):
+        return sum(
+            1 for s in source_order
+            if not df_plot[(df_plot["Force_Val"] == fval) & (df_plot["Source"] == s)].empty
+        )
+
+    n_src = {f: _n_src(f) for f in combined_forces}
+    dodge_half_by_force = None
+    if extra_sources:
+        dodge_half_by_force = {
+            f: (dodge_half if n >= 3 else (FIG3_PAIR_DODGE_HALF if n == 2 else 0.0))
+            for f, n in n_src.items()
+        }
+
+        def _group_extent(n):
+            if n >= 3:
+                return dodge_half + box_w / 2.0
+            if n == 2:
+                return FIG3_PAIR_DODGE_HALF + box_w / 2.0
+            return box_w / 2.0
+
+        force_xs = [0.0]
+        for i in range(1, n_forces):
+            prev_f, cur_f = float(combined_forces[i - 1]), float(combined_forces[i])
+            gap = (
+                _group_extent(n_src[combined_forces[i - 1]])
+                + _group_extent(n_src[combined_forces[i]])
+                + FIG3_FORCE_GUTTER
+            )
+            if force_x_gaps:
+                gap = force_x_gaps.get(
+                    (prev_f, cur_f),
+                    force_x_gaps.get((round(prev_f, 2), round(cur_f, 2)), gap),
+                )
+            force_xs.append(force_xs[-1] + gap)
+    else:
+        force_xs = [0.0]
+        for i in range(1, n_forces):
+            prev_f, cur_f = float(combined_forces[i - 1]), float(combined_forces[i])
+            gap = default_force_gap
+            if force_x_gaps:
+                gap = force_x_gaps.get(
+                    (prev_f, cur_f),
+                    force_x_gaps.get((round(prev_f, 2), round(cur_f, 2)), default_force_gap),
+                )
+            force_xs.append(force_xs[-1] + gap)
+    force_to_idx = {f: x for f, x in zip(combined_forces, force_xs)}
     df_plot["Force_idx"] = df_plot["Force_Val"].map(force_to_idx)
-    force_idx_order = list(range(n_forces))
-    source_order = [KAO_LABEL, peri_label]
-    df_plot = assign_fig3_plot_x(df_plot, force_to_idx, source_order, n_forces)
-    box_w = mpl_boxplot_width(n_forces)
+    force_idx_order = list(force_xs)
+    df_plot = assign_fig3_plot_x(
+        df_plot, force_to_idx, source_order, n_forces, dodge_half=dodge_half,
+    )
     source_colors = {KAO_LABEL: KAO_COLOR, peri_label: peri_color}
+    for s in extra_sources:
+        source_colors[s] = KAO_COLOR
     peri_b = peri_box_brightness if peri_box_brightness is not None else COND_BOX_BRIGHTNESS
     peri_a = peri_box_alpha_hex if peri_box_alpha_hex is not None else COND_BOX_ALPHA_HEX
     peri_s = peri_box_saturation_scale if peri_box_saturation_scale is not None else COND_BOX_SATURATION_SCALE
@@ -1501,6 +1633,8 @@ def plot_kao_vs_periungual(df_periungual, peri_label, peri_color, save_stem,
     peri_vis_color = hsb_hex(peri_color, peri_b, min(1.0, peri_s * 1.4))
     box_palette = box_fill_palette(source_colors)
     box_palette[peri_label] = peri_box_face
+    for s in extra_sources:
+        box_palette[s] = "#E6E6E6"
 
     kao_only  = [f for f in kao_forces_local  if f not in peri_forces_local]
     peri_only = [f for f in peri_forces_local if f not in kao_forces_local]
@@ -1515,6 +1649,9 @@ def plot_kao_vs_periungual(df_periungual, peri_label, peri_color, save_stem,
     if bp is not None:
         resnap_fig3_boxplot_groups(bp, box_positions)
     style_filled_box_edges(ax)
+    sq_src = None
+    if square_subjects:
+        sq_src = extra_sources[0] if extra_sources else KAO_LABEL
     draw_fig3_stripplot(
         ax, df_plot, source_order, source_colors, box_w,
         brightness=scatter_brightness,
@@ -1522,7 +1659,9 @@ def plot_kao_vs_periungual(df_periungual, peri_label, peri_color, save_stem,
         triangle_keys=triangle_keys,
         partial_subjects=partial_subjects,
         square_subjects=square_subjects,
-        square_source=KAO_LABEL if square_subjects else None,
+        square_source=sq_src,
+        star_subjects=star_subjects,
+        star_source=KAO_LABEL if star_subjects else None,
     )
     lower_stripplot_zorder(ax)
     n_square = 0
@@ -1537,13 +1676,20 @@ def plot_kao_vs_periungual(df_periungual, peri_label, peri_color, save_stem,
     finalize_boxplot_lines(ax, median_color=ACCENT_RED, median_lw=2.0)
     finish_boxplot_styling(
         bp, flat_flags, box_sources, source_order, hollow_source=KAO_LABEL,
+        hide_flat=not extra_sources,
     )
 
+    hl_forces = highlight_forces
+    if hl_forces == "all" or hl_forces is True:
+        hl_forces = list(combined_forces)
     draw_force_highlight_background(
-        ax, highlight_forces, combined_forces, n_forces, box_w,
+        ax, hl_forces, combined_forces, n_forces, box_w,
         color=highlight_force_color, alpha=highlight_force_alpha,
         force_edge_pad=highlight_force_edge_pad,
         min_band_gap=highlight_force_min_gap,
+        force_xs=force_xs,
+        dodge_half=dodge_half if extra_sources else None,
+        dodge_half_by_force=dodge_half_by_force,
     )
 
     ax.axhline(80, color=CRITERION_COLOR, linestyle="--", linewidth=1.0, alpha=0.85,
@@ -1576,29 +1722,60 @@ def plot_kao_vs_periungual(df_periungual, peri_label, peri_color, save_stem,
                                 edgecolor=BLACK, linewidth=BOX_LINEWIDTH,
                                 label=peri_label)
 
-    leg_handles = [kao_patch, peri_patch]
-    if n_square:
-        sq_lab = square_label
-        if not sq_lab:
-            sq_lab = f"Volar finger pad\n(this study, n={n_square})"
-        rgba_sq = _hsb_scatter_rgba(KAO_COLOR, scatter_brightness)
-        leg_handles.append(
-            Line2D(
-                [0], [0],
-                marker="s",
-                linestyle="none",
-                markerfacecolor=rgba_sq,
-                markeredgecolor=BLACK,
-                markeredgewidth=0.4,
-                markersize=8,
-                label=sq_lab,
-            )
+    rgba_mark = _hsb_scatter_rgba(KAO_COLOR, scatter_brightness)
+    rgba_circ = _hsb_scatter_rgba(peri_color, scatter_brightness)
+    rgba_tri = _hsb_scatter_rgba(peri_color, SCATTER_TRIANGLE_HSB_BRIGHTNESS)
+
+    def _mark(marker, facecolor, label, edgecolor="none", mew=0.4, ms=8):
+        return Line2D(
+            [0], [0],
+            marker=marker,
+            linestyle="none",
+            markerfacecolor=facecolor,
+            markeredgecolor=edgecolor,
+            markeredgewidth=mew,
+            markersize=ms,
+            label=label,
         )
+
+    # ncol=2 fills down columns: fingerpad (Kao / pad) | periungual (box/circle/triangle)
+    finger_col = [kao_patch]
+    peri_col = [peri_patch]
+    pad_as_own_box = bool(extra_sources)
+    if pad_as_own_box:
+        for s in extra_sources:
+            finger_col.append(mpatches.Patch(
+                facecolor=box_palette[s],
+                edgecolor=BLACK,
+                linewidth=BOX_LINEWIDTH,
+                label=square_label if square_label else s,
+            ))
+    elif star_subjects:
+        n_star = len(set(star_subjects))
+        st_lab = star_label if star_label else f"Kao et al. 2022, n={n_star}"
+        finger_col.append(_mark("*", rgba_mark, st_lab, edgecolor=BLACK, mew=0.35, ms=11))
+        if n_square:
+            sq_lab = square_label if square_label else f"This study (pad), n={n_square}"
+            finger_col.append(_mark("s", rgba_mark, sq_lab, edgecolor=BLACK, mew=0.4, ms=8))
+    elif n_square:
+        sq_lab = square_label if square_label else f"This study (pad), n={n_square}"
+        finger_col.append(_mark("s", rgba_mark, sq_lab, edgecolor=BLACK, mew=0.4, ms=8))
+    if peri_circle_label:
+        peri_col.append(_mark("o", rgba_circ, peri_circle_label, mew=0, ms=8))
+    if peri_triangle_label:
+        peri_col.append(_mark("^", rgba_tri, peri_triangle_label, mew=0, ms=8))
+    # matplotlib ncol=2 fills down columns
+    while len(finger_col) < len(peri_col):
+        finger_col.append(Line2D([0], [0], linestyle="none", label=" "))
+    while len(peri_col) < len(finger_col):
+        peri_col.append(Line2D([0], [0], linestyle="none", label=" "))
+    leg_handles = finger_col + peri_col
     if extra_leg_handles:
         leg_handles.extend(extra_leg_handles)
     finalize_accuracy_axes(
         fig, ax, n_forces, force_idx_order,
         [str(f) for f in combined_forces], leg_handles,
+        x_positions=force_xs,
     )
     save_figure(
         fig, save_stem, export_widths=export_widths, preserve_aspect=preserve_aspect,

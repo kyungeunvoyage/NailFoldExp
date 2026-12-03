@@ -53,12 +53,12 @@ P69,S01,On-touch (Mid),D,0.6g,5,5,1
 P69,S01,On-touch (Mid),F,0.6g,6,2,0
 P69,S01,On-touch (Mid),E,0.6g,5,6,0
 P69,S01,On-touch (Mid),D,0.6g,6,6,1
-P69,S01,On-touch (Mid),C,0.6g,6,4,0
+P69,S01,On-touch (Mid),C,0.6g,6,5,0
 P69,S01,On-touch (Mid),B,0.6g,5,3,0
-P69,S01,On-touch (Mid),A,0.6g,5,2,0
+P69,S01,On-touch (Mid),A,0.6g,5,4,0
 P69,S01,On-touch (Mid),B,0.16g,8,4,0
 P69,S01,On-touch (Mid),F,0.6g,5,3,0
-P69,S01,On-touch (Mid),E,0.6g,5,2,0
+P69,S01,On-touch (Mid),E,0.6g,5,4,0
 P69,S01,On-touch (Mid),B,0.6g,6,5,0
 P69,S01,On-touch (Mid),F,0.4g,6,3,0
 P69,S01,On-touch (Mid),C,0.4g,7,5,0
@@ -67,7 +67,7 @@ P69,S01,On-touch (Mid),E,0.16g,7,3,0
 P69,S01,On-touch (Mid),C,0.4g,7,5,0
 P69,S01,On-touch (Mid),C,0.16g,7,4,0
 P69,S01,On-touch (Mid),F,0.4g,6,2,0
-P69,S01,On-touch (Mid),D,0.4g,6,4,0
+P69,S01,On-touch (Mid),D,0.4g,6,6,1
 P69,S01,On-touch (Mid),D,0.16g,7,0,0
 P69,S01,On-touch (Mid),D,0.16g,7,0,0
 P69,S01,On-touch (Mid),D,0.4g,7,6,0

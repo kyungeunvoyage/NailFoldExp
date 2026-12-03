@@ -1,6 +1,6 @@
 ﻿SubjectID,Session,Condition,Area,Force,Target,Response,IsCorrect
 P101,S01,On-touch (Mid),Center of finger pad,1.0g,7,7,1
-P101,S01,On-touch (Mid),Center of finger pad,0.02g,6,5,0
+P101,S01,On-touch (Mid),Center of finger pad,0.02g,6,1,0
 P101,S01,On-touch (Mid),Center of finger pad,1.0g,7,6,0
 P101,S01,On-touch (Mid),Center of finger pad,1.0g,5,5,1
 P101,S01,On-touch (Mid),Center of finger pad,0.04g,7,8,0
@@ -20,6 +20,6 @@ P101,S01,On-touch (Mid),Center of finger pad,0.4g,5,5,1
 P101,S01,On-touch (Mid),Center of finger pad,0.04g,5,5,1
 P101,S01,On-touch (Mid),Center of finger pad,0.04g,8,8,1
 P101,S01,On-touch (Mid),Center of finger pad,1.4g,7,7,1
-P101,S01,On-touch (Mid),Center of finger pad,0.02g,7,7,1
+P101,S01,On-touch (Mid),Center of finger pad,0.02g,7,2,0
 P101,S01,On-touch (Mid),Center of finger pad,0.16g,7,7,1
 P101,S01,On-touch (Mid),Center of finger pad,0.16g,6,6,1

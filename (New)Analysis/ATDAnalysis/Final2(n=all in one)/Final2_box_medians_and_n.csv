@@ -1,0 +1,71 @@
+figure,source,force_g,group,n_P1_P46,n_P61_P75,n_P91_P105,n_subjects,n_points,point_unit,box_n,median_pct,q1_pct,q3_pct,mean_pct
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,0.07,In-air,30,0,0,30,360,trial,360,0.0,0.0,0.0,5.41
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,0.07,On-touch,30,0,0,30,360,trial,360,0.0,0.0,0.0,7.56
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,0.16,In-air,30,15,15,60,720,trial,720,16.67,0.0,40.0,22.55
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,0.16,On-touch,30,15,15,60,720,trial,720,33.33,0.0,57.14,33.49
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,0.4,In-air,0,15,15,30,360,trial,360,42.86,33.33,60.0,46.58
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,0.4,On-touch,0,15,15,30,360,trial,360,60.0,42.86,80.0,59.93
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,0.6,In-air,30,15,15,60,720,trial,720,60.0,37.5,83.33,59.01
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,0.6,On-touch,30,15,15,60,720,trial,720,80.0,60.0,100.0,73.4
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,1.0,In-air,30,0,0,30,360,trial,360,100.0,80.0,100.0,87.34
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,1.0,On-touch,30,0,0,30,360,trial,360,87.5,75.0,100.0,85.2
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,1.4,In-air,30,0,0,30,360,trial,360,100.0,100.0,100.0,96.73
+Fig2_ontouch_vs_inair_2col.png,periungual CurData,1.4,On-touch,30,0,0,30,360,trial,360,100.0,100.0,100.0,96.44
+Fig3_future_0p4g_2col.png,Kao fingerpad,0.02,Kao No-paint,0,0,0,5,5,person (digitized),5,20.0,8.0,58.0,28.8
+Fig3_future_0p4g_2col.png,Kao fingerpad,0.04,Kao No-paint,0,0,0,5,5,person (digitized),5,85.0,75.0,95.0,80.0
+Fig3_future_0p4g_2col.png,Kao fingerpad,0.07,Kao No-paint,0,0,0,5,5,person (digitized),5,80.0,78.0,83.0,74.2
+Fig3_future_0p4g_2col.png,Kao fingerpad,0.4,Kao No-paint,0,0,0,5,5,person (digitized),5,93.0,91.0,100.0,94.8
+Fig3_future_0p4g_2col.png,periungual On-touch CurData,0.07,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,0.0,0.0,0.0,7.56
+Fig3_future_0p4g_2col.png,periungual On-touch CurData,0.16,On-touch periungual,30,15,15,60,60,person median (scatter); box uses trials,720,33.33,0.0,57.14,33.49
+Fig3_future_0p4g_2col.png,periungual On-touch CurData,0.4,On-touch periungual,0,15,15,30,30,person median (scatter); box uses trials,360,60.0,42.86,80.0,59.93
+Fig3_future_0p4g_2col.png,periungual On-touch CurData,0.6,On-touch periungual,30,15,15,60,60,person median (scatter); box uses trials,720,80.0,60.0,100.0,73.4
+Fig3_future_0p4g_2col.png,periungual On-touch CurData,1.0,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,87.5,75.0,100.0,85.2
+Fig3_future_0p4g_2col.png,periungual On-touch CurData,1.4,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,100.0,100.0,100.0,96.44
+Fig3_future_full_kao_2col.png,Kao fingerpad,0.02,Kao No-paint,0,0,0,5,5,person (digitized),5,20.0,8.0,58.0,28.8
+Fig3_future_full_kao_2col.png,Kao fingerpad,0.04,Kao No-paint,0,0,0,5,5,person (digitized),5,85.0,75.0,95.0,80.0
+Fig3_future_full_kao_2col.png,Kao fingerpad,0.07,Kao No-paint,0,0,0,5,5,person (digitized),5,80.0,78.0,83.0,74.2
+Fig3_future_full_kao_2col.png,Kao fingerpad,0.4,Kao No-paint,0,0,0,5,5,person (digitized),5,93.0,91.0,100.0,94.8
+Fig3_future_full_kao_2col.png,Kao fingerpad,1.0,Kao No-paint,0,0,0,5,5,person (digitized),5,100.0,100.0,100.0,100.0
+Fig3_future_full_kao_2col.png,Kao fingerpad,1.4,Kao No-paint,0,0,0,5,5,person (digitized),5,100.0,100.0,100.0,96.4
+Fig3_future_full_kao_2col.png,periungual On-touch CurData,0.07,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,0.0,0.0,0.0,7.56
+Fig3_future_full_kao_2col.png,periungual On-touch CurData,0.16,On-touch periungual,30,15,15,60,60,person median (scatter); box uses trials,720,33.33,0.0,57.14,33.49
+Fig3_future_full_kao_2col.png,periungual On-touch CurData,0.4,On-touch periungual,0,15,15,30,30,person median (scatter); box uses trials,360,60.0,42.86,80.0,59.93
+Fig3_future_full_kao_2col.png,periungual On-touch CurData,0.6,On-touch periungual,30,15,15,60,60,person median (scatter); box uses trials,720,80.0,60.0,100.0,73.4
+Fig3_future_full_kao_2col.png,periungual On-touch CurData,1.0,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,87.5,75.0,100.0,85.2
+Fig3_future_full_kao_2col.png,periungual On-touch CurData,1.4,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,100.0,100.0,100.0,96.44
+Fig3ver2_2col.png,fingerpad (Kao + PadData),0.02,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,64.71,37.14,80.83,57.21
+Fig3ver2_2col.png,fingerpad (Kao + PadData),0.04,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,80.0,43.75,100.0,69.17
+Fig3ver2_2col.png,fingerpad (Kao + PadData),0.07,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,85.25,71.88,100.0,82.03
+Fig3ver2_2col.png,fingerpad (Kao + PadData),0.16,Kao+Pad combined,0,0,15,15,15,Kao person n=0 + Pad person-median n=15,15,100.0,66.67,100.0,86.39
+Fig3ver2_2col.png,fingerpad (Kao + PadData),0.4,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,100.0,92.5,100.0,96.74
+Fig3ver2_2col.png,fingerpad (Kao + PadData),0.6,Kao+Pad combined,0,0,15,15,15,Kao person n=0 + Pad person-median n=15,15,100.0,100.0,100.0,97.38
+Fig3ver2_2col.png,fingerpad (Kao + PadData),1.0,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,100.0,100.0,100.0,99.17
+Fig3ver2_2col.png,fingerpad (Kao + PadData),1.4,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,100.0,100.0,100.0,99.1
+Fig3ver2_2col.png,periungual On-touch CurData,0.07,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,0.0,0.0,0.0,7.56
+Fig3ver2_2col.png,periungual On-touch CurData,0.16,On-touch periungual,30,15,15,60,60,person median (scatter); box uses trials,720,33.33,0.0,57.14,33.49
+Fig3ver2_2col.png,periungual On-touch CurData,0.4,On-touch periungual,0,15,15,30,30,person median (scatter); box uses trials,360,60.0,42.86,80.0,59.93
+Fig3ver2_2col.png,periungual On-touch CurData,0.6,On-touch periungual,30,15,15,60,60,person median (scatter); box uses trials,720,80.0,60.0,100.0,73.4
+Fig3ver2_2col.png,periungual On-touch CurData,1.0,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,87.5,75.0,100.0,85.2
+Fig3ver2_2col.png,periungual On-touch CurData,1.4,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,100.0,100.0,100.0,96.44
+Fig3ver3_2col.png,fingerpad (Kao + PadData),0.02,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,64.71,37.14,80.83,57.21
+Fig3ver3_2col.png,fingerpad (Kao + PadData),0.04,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,80.0,43.75,100.0,69.17
+Fig3ver3_2col.png,fingerpad (Kao + PadData),0.07,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,85.25,71.88,100.0,82.03
+Fig3ver3_2col.png,fingerpad (Kao + PadData),0.16,Kao+Pad combined,0,0,15,15,15,Kao person n=0 + Pad person-median n=15,15,100.0,66.67,100.0,86.39
+Fig3ver3_2col.png,fingerpad (Kao + PadData),0.4,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,100.0,92.5,100.0,96.74
+Fig3ver3_2col.png,fingerpad (Kao + PadData),0.6,Kao+Pad combined,0,0,15,15,15,Kao person n=0 + Pad person-median n=15,15,100.0,100.0,100.0,97.38
+Fig3ver3_2col.png,fingerpad (Kao + PadData),1.0,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,100.0,100.0,100.0,99.17
+Fig3ver3_2col.png,fingerpad (Kao + PadData),1.4,Kao+Pad combined,0,0,15,20,20,Kao person n=5 + Pad person-median n=15,20,100.0,100.0,100.0,99.1
+Fig3ver3_2col.png,periungual On-touch CurData,0.07,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,0.0,0.0,0.0,7.56
+Fig3ver3_2col.png,periungual On-touch CurData,0.16,On-touch periungual,30,15,15,60,60,person median (scatter); box uses trials,720,33.33,0.0,57.14,33.49
+Fig3ver3_2col.png,periungual On-touch CurData,0.4,On-touch periungual,0,15,15,30,30,person median (scatter); box uses trials,360,60.0,42.86,80.0,59.93
+Fig3ver3_2col.png,periungual On-touch CurData,0.6,On-touch periungual,30,15,15,60,60,person median (scatter); box uses trials,720,80.0,60.0,100.0,73.4
+Fig3ver3_2col.png,periungual On-touch CurData,1.0,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,87.5,75.0,100.0,85.2
+Fig3ver3_2col.png,periungual On-touch CurData,1.4,On-touch periungual,30,0,0,30,30,person median (scatter); box uses trials,360,100.0,100.0,100.0,96.44
+onnail_vs_offnail_pooled_2col.png,periungual CurData (In-air + On-touch averaged),0.16,Lateral (A+F),30,15,15,60,120,subject x area mean,120,11.61,3.57,20.71,15.26
+onnail_vs_offnail_pooled_2col.png,periungual CurData (In-air + On-touch averaged),0.16,Proximal (C+D),30,15,15,60,120,subject x area mean,120,36.38,22.9,45.29,35.68
+onnail_vs_offnail_pooled_2col.png,periungual CurData (In-air + On-touch averaged),0.4,Lateral (A+F),0,15,15,30,60,subject x area mean,60,43.57,34.55,52.41,40.78
+onnail_vs_offnail_pooled_2col.png,periungual CurData (In-air + On-touch averaged),0.4,Proximal (C+D),0,15,15,30,60,subject x area mean,60,62.5,53.68,67.59,60.74
+onnail_vs_offnail_pooled_2col.png,periungual CurData (In-air + On-touch averaged),0.6,Lateral (A+F),30,15,15,60,120,subject x area mean,120,57.26,43.97,68.36,57.34
+onnail_vs_offnail_pooled_2col.png,periungual CurData (In-air + On-touch averaged),0.6,Proximal (C+D),30,15,15,60,120,subject x area mean,120,72.54,63.57,82.5,71.74
+onnail_vs_offnail_pooled_2col.png,periungual CurData (In-air + On-touch averaged),1.0,Lateral (A+F),30,0,0,30,60,subject x area mean,60,85.06,76.74,92.26,82.48
+onnail_vs_offnail_pooled_2col.png,periungual CurData (In-air + On-touch averaged),1.0,Proximal (C+D),30,0,0,30,60,subject x area mean,60,89.29,81.15,95.83,87.0
